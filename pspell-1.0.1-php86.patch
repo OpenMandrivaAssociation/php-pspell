@@ -1,0 +1,23 @@
+PHP 8.6 removed XtOffsetOf(); it was an alias of offsetof().
+
+diff -ruN pspell-1.0.1/pspell.c pspell-1.0.1.new/pspell.c
+--- pspell-1.0.1/pspell.c	2023-11-23 10:34:21.000000000 +0100
++++ pspell-1.0.1.new/pspell.c	2026-12-01 14:56:02.492746855 +0100
+@@ -157,7 +157,7 @@
+ 	php_pspell_handlers.clone_obj = NULL;
+ 	php_pspell_handlers.free_obj = php_pspell_object_free;
+ 	php_pspell_handlers.get_constructor = php_pspell_object_get_constructor;
+-	php_pspell_handlers.offset = XtOffsetOf(php_pspell_object, std);
++	php_pspell_handlers.offset = offsetof(php_pspell_object, std);
+ 
+ 	php_pspell_config_ce = register_class_PSpell_Config();
+ 	php_pspell_config_ce->create_object = php_pspell_config_object_create;
+@@ -166,7 +166,7 @@
+ 	php_pspell_config_handlers.clone_obj = NULL;
+ 	php_pspell_config_handlers.free_obj = php_pspell_config_object_free;
+ 	php_pspell_config_handlers.get_constructor = php_pspell_config_object_get_constructor;
+-	php_pspell_config_handlers.offset = XtOffsetOf(php_pspell_config_object, std);
++	php_pspell_config_handlers.offset = offsetof(php_pspell_config_object, std);
+ 
+ 	register_pspell_symbols(module_number);
+ 
